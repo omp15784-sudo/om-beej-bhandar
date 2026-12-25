@@ -1,0 +1,8 @@
+{
+  "name": "Om Beej Bhandar",
+  "description": "बिक्री बिलिंग, उधार खाता बही, दैनिक खर्च, स्टॉक और 3:30 AM – 3:30 AM दिनचर्या प्रबंधक ऐप।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "entities": {
+    "StoreProfile": {
+      "title": "StoreProfile",
+      "description": "Shop profile settings and bill counter scoped to the signed-in owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "upiId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "footerNote": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "billCounter": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeName",
+        "subtitle",
+        "phone",
+        "upiId",
+        "footerNote",
+        "billCounter",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Customer or partner retail shop ledger account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "village": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "openingDue": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "phone",
+        "village",
+        "openingDue",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory catalog item (seeds, fertilizer, pesticides).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["बीज", "सब्जी बीज", "खाद", "कीटनाशक", "अन्य"]
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["पैकेट", "किलो", "बैग", "बोतल", "लीटर", "पीस"]
+        },
+        "rate": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "lowStockAt": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "category",
+        "unit",
+        "rate",
+        "stock",
+        "lowStockAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Immutable sale bill or due-collection payment receipt.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "billNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "type": {
+          "type": "string",
+          "enum": ["sale", "payment"]
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "shopId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "village": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded up to 50 line items per bill."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "grandTotal": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "dueAmount": {
+          "type": "number"
+        },
+        "payMode": {
+          "type": "string",
+          "enum": ["Cash", "UPI", "Bank", "Credit"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "billNo",
+        "type",
+        "date",
+        "shopId",
+        "shopName",
+        "phone",
+        "village",
+        "items",
+        "subtotal",
+        "discount",
+        "grandTotal",
+        "paidAmount",
+        "dueAmount",
+        "payMode",
+        "note",
+        "createdAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Daily shop or field expense entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "चाय/नाश्ता",
+            "पेट्रोल/यात्रा",
+            "दुकान खर्च",
+            "राशन/खाना",
+            "किराया/बिजली",
+            "मजदूरी",
+            "अन्य"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "amount",
+        "category",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoutineTask": {
+      "title": "RoutineTask",
+      "description": "Scheduled task in the 3:30 AM – 3:30 AM daily routine.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "startTime": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "endTime": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "startTime",
+        "endTime",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoutineLog": {
+      "title": "RoutineLog",
+      "description": "Completion checklist IDs for a specific routine day.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "completedIds": {
+          "type": "array",
+          "description": "Bounded up to 100 completed task IDs."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "date", "completedIds", "updatedAt"]
+    },
+    "ProductPhoto": {
+      "title": "ProductPhoto",
+      "description": "Compressed product thumbnail stored separately from product documents to keep list reads fast.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 85000,
+          "pattern": "^data:image\\/(jpeg|png|webp);base64,"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "productId", "dataUrl", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/store": {
+      "schema": { "$ref": "#/entities/StoreProfile" },
+      "description": "Private store settings and bill counter belonging strictly to userId."
+    },
+    "/users/{userId}/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Customer/shop ledger records owned by userId."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Seed, fertilizer, and pesticide stock items owned by userId."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Immutable sale bills and payment receipts owned by userId."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Daily expense records owned by userId."
+    },
+    "/users/{userId}/routineTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/RoutineTask" },
+      "description": "3:30 AM – 3:30 AM routine schedule items owned by userId."
+    },
+    "/users/{userId}/routineLogs/{dateStr}": {
+      "schema": { "$ref": "#/entities/RoutineLog" },
+      "description": "Daily routine completion status keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/productPhotos/{productId}": {
+      "schema": { "$ref": "#/entities/ProductPhoto" },
+      "description": "Optional compressed product thumbnail keyed by productId."
+    }
+  }
+}
